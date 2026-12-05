@@ -246,7 +246,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .loader{position:fixed;inset:0;z-index:100;background:var(--k);color:var(--w);display:grid;grid-template-rows:auto 1fr auto;padding:calc(1.4rem + env(safe-area-inset-top,0px)) 1.5rem calc(1.4rem + env(safe-area-inset-bottom,0px));
   clip-path:circle(150% at 50% 50%);transition:clip-path 1.2s cubic-bezier(.76,0,.24,1)}
 .loader.out{clip-path:circle(0% at 50% 50%);pointer-events:none}
-.loader{animation:ldSafe .6s ease 9s forwards}
+.loader{animation:ldSafe .6s ease 5s forwards}
 @keyframes ldSafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 .loader::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.07),transparent 55%)}
 .ld-top{display:flex;justify-content:space-between}
@@ -785,6 +785,118 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
 /* email line: never break mid-word */
 .mail{white-space:nowrap;word-break:normal!important;overflow-wrap:normal!important;font-size:min(5.2vw,4.6rem)!important}
 [hidden]{display:none!important}
+
+/* ================= ADDED: ideas adapted from the reference portfolio ================= */
+/* availability badges */
+.avail{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.6rem}
+.avail span{display:inline-flex;align-items:center;gap:.45rem;font:500 .74rem var(--mono);letter-spacing:.02em;padding:.38rem .7rem;border-radius:999px;border:1px solid var(--g3);color:var(--g6);background:rgba(255,255,255,.03)}
+.avail span:first-child{border-color:rgba(61,220,132,.45);color:#3ddc84}
+.avail span:first-child i{width:6px;height:6px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:pulse 1.6s infinite}
+/* quick contact chips with copy */
+.qc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;font:500 .8rem var(--mono);color:var(--g6);border:1px solid var(--g3);border-radius:10px;padding:.42rem .5rem .42rem .75rem;text-decoration:none;background:rgba(255,255,255,.02)}
+.chip a{color:inherit;text-decoration:none}
+.chip a:hover{color:var(--w)}
+.cp{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1px solid var(--g3);background:none;cursor:pointer;color:var(--g5);transition:color .2s,border-color .2s,background .2s}
+.cp:hover{color:var(--acc);border-color:var(--acc)}
+.cp.done{background:var(--acc);border-color:var(--acc);color:#fff}
+/* hero metric callouts */
+.metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid transparent;border-radius:20px;overflow:hidden;
+  background:linear-gradient(var(--g1),var(--g1)) padding-box,var(--hair) border-box}
+.metrics div{padding:1.2rem 1.3rem;border-left:1px solid var(--g3);transition:background .3s}
+.metrics div:first-child{border-left:0}
+.metrics div:hover{background:rgba(242,100,25,.07)}
+.metrics b{display:block;font:800 clamp(1.6rem,2.8vw,2.3rem)/1 var(--sans);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.metrics b em{font-style:normal;color:var(--acc)}
+.metrics span{display:block;margin-top:.45rem;font-size:.82rem;color:var(--g5);line-height:1.35}
+@media (max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{border-left:0;border-top:1px solid var(--g3)}.metrics div:nth-child(-n+2){border-top:0}.metrics div:nth-child(even){border-left:1px solid var(--g3)}.metrics div:last-child{grid-column:1/-1;border-left:0}}
+/* education */
+.edu{display:grid;grid-template-columns:auto 1fr auto;gap:1.4rem;align-items:center;padding:1.5rem 1.6rem;margin:0 0 1.4rem;border:1px solid transparent;border-radius:22px;
+  background:linear-gradient(var(--g1),var(--g1)) padding-box,var(--hair) border-box}
+.edu-ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--acc);color:#fff}
+.edu h3{margin:.2rem 0 .25rem;font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:-.02em}
+.edu p{margin:0;color:var(--g5);font-size:.95rem}
+.edu .yr{font:700 1.4rem/1 var(--sans);letter-spacing:-.03em;text-align:right}
+.edu .yr span{display:block;font:500 .72rem var(--mono);color:var(--g5);margin-top:.35rem}
+@media (max-width:620px){.edu{grid-template-columns:auto 1fr}.edu .yr{grid-column:1/-1;text-align:left}}
+/* recruiter message builder */
+.rb{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.2rem,3vw,2.2rem);margin:0 0 2.6rem;padding:clamp(1.3rem,3vw,2.2rem);border:1px solid transparent;border-radius:24px;
+  background:linear-gradient(var(--g1),var(--g1)) padding-box,var(--hair) border-box}
+.rb h3{margin:.5rem 0 .5rem;font:700 clamp(1.4rem,2.6vw,2rem)/1.1 var(--sans);letter-spacing:-.03em}
+.rb-sub{margin:0 0 1.2rem;color:var(--g5);font-size:.95rem;max-width:40ch}
+.rb-f{display:grid;gap:.8rem}
+.rb-f label{display:grid;gap:.35rem}
+.rb-f input,.rb-f select{font:inherit;font-size:.93rem;color:var(--w);background:var(--k);border:1px solid var(--g3);border-radius:10px;padding:.6rem .75rem;width:100%}
+.rb-f input:focus,.rb-f select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(242,100,25,.18)}
+.rb-out{display:flex;flex-direction:column;gap:.8rem}
+.rb-msg{flex:1;min-height:220px;margin:0;padding:1rem 1.1rem;border-radius:14px;border:1px dashed var(--g3);background:var(--k);font:400 .92rem/1.6 var(--sans);color:var(--g6);white-space:pre-wrap}
+.rb-act{display:flex;flex-wrap:wrap;gap:.5rem}
+@media (max-width:800px){.rb{grid-template-columns:1fr}}
+.ctabs{display:inline-flex;gap:.3rem;padding:.3rem;margin:0 0 1.2rem;border:1px solid var(--g3);border-radius:999px;background:var(--g1)}
+.ctabs button{border:0;background:none;color:var(--g5);font:500 .88rem var(--sans);padding:.55rem 1.05rem;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.ctabs button:hover{color:var(--w)}
+.ctabs button[aria-selected="true"]{background:var(--w);color:var(--k)}
+@media (max-width:620px){.ctabs{display:flex;width:100%}.ctabs button{flex:1;padding:.55rem .5rem;font-size:.82rem}}
+@media (prefers-reduced-motion:reduce){.avail span:first-child i{animation:none}}
+/* ================= UPGRADE: polish layer ================= */
+.sprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;pointer-events:none}
+.sprog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ffb27a);transform-origin:left;transform:scaleX(0)}
+.rot{margin:-.1rem 0 1rem;font:500 clamp(1.05rem,1.5vw,1.2rem) var(--sans);color:var(--g5)}
+.rot-w{color:var(--acc);font-weight:600}
+.rot-w::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--acc);animation:pulse 1s steps(1) infinite}
+.hero h1{margin-bottom:1.4rem}
+/* tool marquee */
+.mq{padding:clamp(2.5rem,5vw,4rem) 0 0;overflow:hidden}
+.mq-l{margin-bottom:1rem!important;color:var(--g4)!important}
+.mq-track{display:flex;width:max-content;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{animation:mq 46s linear infinite;-webkit-mask-image:none;mask-image:none}
+.mq-track.rev{animation-direction:reverse;animation-duration:52s;margin-top:.7rem}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-row{display:flex;gap:.7rem;list-style:none;margin:0;padding:0 .35rem}
+.mq-row li{white-space:nowrap;font:600 clamp(1rem,1.6vw,1.25rem)/1 var(--sans);letter-spacing:-.01em;color:var(--g6);padding:.85rem 1.3rem;border:1px solid var(--g3);border-radius:999px;background:rgba(255,255,255,.02);transition:color .25s,border-color .25s,background .25s}
+.mq-row li:hover{color:#fff;border-color:var(--acc);background:rgba(242,100,25,.1)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ops console */
+.cpanel{border:1px solid transparent;border-radius:26px;overflow:hidden;background:linear-gradient(#070707,#070707) padding-box,var(--hair) border-box;box-shadow:0 60px 120px -60px rgba(242,100,25,.3)}
+.cp-bar{display:flex;align-items:center;gap:1rem;padding:.85rem 1.2rem;border-bottom:1px solid var(--g3);background:var(--g1)}
+.cp-dots{display:flex;gap:6px}.cp-dots i{width:10px;height:10px;border-radius:50%;background:var(--g3)}.cp-dots i:first-child{background:var(--acc)}
+.cp-ok{margin-left:auto;display:inline-flex;align-items:center;gap:.45rem;color:#3ddc84!important}
+.cp-ok i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:pulse 1.6s infinite}
+.cp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--g3)}
+.cp-tile{background:#070707;padding:1.4rem 1.4rem 1.5rem;min-width:0}
+.cp-tile>.mono{margin:0 0 1rem}
+.cp-g{display:grid;grid-template-rows:auto 1fr;justify-items:center;text-align:center;position:relative}
+.cp-g svg{width:min(150px,100%);transform:rotate(-90deg)}
+.g-t{fill:none;stroke:var(--g2);stroke-width:9}
+.g-v{fill:none;stroke:var(--acc);stroke-width:9;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(242,100,25,.55))}
+.g-n{position:absolute;top:1.4rem;left:0;right:0;height:min(150px,calc(100% - 2.8rem));display:grid;place-items:center;pointer-events:none}
+.cp-g .g-n{aspect-ratio:1;width:min(150px,100%);height:auto;left:50%;transform:translateX(-50%)}
+.g-n b{font:800 1.7rem/1 var(--sans);letter-spacing:-.04em}
+.cp-g p{margin:.9rem 0 0}.cp-g p b{display:block;font-weight:600}.cp-g p span{font-size:.84rem;color:var(--g5)}
+.cp-scope dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem .8rem}
+.cp-scope dt{font:500 .7rem var(--mono);color:var(--g5)}
+.cp-scope dd{margin:.15rem 0 0;font:800 1.55rem/1 var(--sans);letter-spacing:-.04em}
+.cp-wide{grid-column:span 2}
+.hb{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:1rem;margin:.75rem 0}
+.hb span{font-size:.88rem;color:var(--g5)}
+.hb div{height:12px;border-radius:6px;background:var(--g2);overflow:hidden}
+.hb i{display:block;height:100%;width:0;border-radius:6px;background:var(--g4);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.hb.now i{background:linear-gradient(90deg,var(--acc),#ffb27a)}
+.hb b{font:800 1.3rem/1 var(--sans);text-align:right;letter-spacing:-.03em}
+.cp-foot{margin:1.1rem 0 0!important}
+.cp-log ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.cp-log li{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:.8rem;padding:.55rem 0;border-bottom:1px dashed var(--g3);font-size:.9rem;color:var(--g6)}
+.cp-log li:last-child{border-bottom:0}
+.cp-log li i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 6px #3ddc84}
+.cp-log li b{font:600 .72rem var(--mono);color:#3ddc84;border:1px solid rgba(61,220,132,.35);border-radius:6px;padding:.15rem .45rem}
+@media (max-width:1000px){.cp-grid{grid-template-columns:repeat(2,1fr)}.cp-wide{grid-column:1/-1}}
+@media (max-width:560px){.cp-grid{grid-template-columns:1fr}.hb{grid-template-columns:1fr 48px;gap:.35rem .8rem}.hb span{grid-column:1/-1}.cp-bar .mono:not(.cp-ok){display:none}}
+/* stronger depth on main cards */
+.duo-card,.soc-card,.svc,.case,.certs li{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .3s,color .3s,border-color .3s}
+.duo-card:hover{transform:translateY(-4px)}
+.certs li strong{font-weight:600}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.rot-w::after,.cp-ok i{animation:none}.g-v,.hb i{transition:none}}
 </style>
 </head>
 <body>
@@ -808,6 +920,7 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
 <div class="tapsound" id="tapSound" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Tap anywhere to hear my voice intro</div>
 <div class="cur" id="cur" aria-hidden="true"><span id="curTxt"></span></div>
 
+<div class="sprog" aria-hidden="true"><i id="sprog"></i></div>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top">Dinesh Tankala</a>
@@ -830,13 +943,23 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
   <!-- HERO -->
   <section class="wrap hero" aria-label="Introduction">
     <div>
-      <span class="fade open mono"><i class="blink"></i>Open to full-time roles &amp; freelance projects</span>
+      <div class="fade avail" aria-label="Availability">
+        <span><i></i>Open to full-time roles</span>
+        <span>Freelance projects</span>
+        <span>Remote &#xb7; IST with US overlap</span>
+      </div>
       <h1><span>Dinesh</span><span class="ghost">Tankala</span></h1>
       <p class="fade role">Team Lead, Global IT Operations</p>
+      <p class="fade rot" aria-label="Specialties: IT operations, security operations, identity and access, endpoint management, business continuity">I run <span class="rot-w" id="rot" aria-hidden="true">IT operations</span></p>
       <p class="fade lede">I keep enterprise IT reliable and secure for 800+ people across the US and India: networks, endpoints, identity, security operations and the service desk.</p>
       <div class="fade ctas">
         <a class="btn fill" href="#contact" data-contact="job">Contact me</a>
         <a class="btn" href="assets/T_Dinesh_CV.pdf" target="_blank" rel="noopener">Download resume</a>
+      </div>
+      <div class="fade qc" aria-label="Quick contact">
+        <span class="chip"><a href="mailto:dineshtankala85@outlook.com">dineshtankala85@outlook.com</a><button class="cp" type="button" data-copy="dineshtankala85@outlook.com" aria-label="Copy email"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></span>
+        <span class="chip"><a href="tel:+918331956172">+91 83319 56172</a><button class="cp" type="button" data-copy="+91 83319 56172" aria-label="Copy phone number"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></span>
+        <a class="chip" href="https://www.linkedin.com/in/dinesh-tankala" target="_blank" rel="noopener" style="padding-right:.75rem">LinkedIn &#x2197;</a>
       </div>
       <div class="fade idstrip" aria-label="Profile summary">
         <span>ID <b>DT-2017-009</b></span>
@@ -863,6 +986,21 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
         <span class="mono">Visakhapatnam <span id="clock" style="color:var(--w)">--:--</span> IST</span>
       </div>
     </div>
+    <div class="fade metrics" aria-label="Results at a glance">
+      <div><b><em class="n" data-to="3">3</em> min</b><span>Service restored during a firewall outage</span></div>
+      <div><b><em>&#x2212;</em><span class="n" data-to="30">30</span>%</b><span>Security incidents, with 95%+ patch compliance</span></div>
+      <div><b><span class="n" data-to="100">100</span><em>%</em></b><span>MFA coverage with Okta SSO</span></div>
+      <div><b><span class="n" data-to="1000">1,000</span><em>+</em></b><span>Endpoints managed in NinjaOne RMM</span></div>
+      <div><b><span class="n" data-to="50">50</span><em>+</em></b><span>PRTG sensors and alerts added</span></div>
+    </div>
+  </section>
+
+
+  <!-- TOOL MARQUEE -->
+  <section class="mq" aria-label="Tools I work with every day">
+    <p class="wrap mono mq-l">Tools I run every day</p>
+    <div class="mq-track"><ul class="mq-row"><li>Okta</li><li>CrowdStrike Falcon</li><li>NinjaOne</li><li>Microsoft 365</li><li>Azure</li><li>Sophos</li><li>SonicWall</li><li>WatchGuard</li><li>Jira Service Management</li><li>PRTG</li><li>KnowBe4</li></ul><ul class="mq-row" aria-hidden="true"><li>Okta</li><li>CrowdStrike Falcon</li><li>NinjaOne</li><li>Microsoft 365</li><li>Azure</li><li>Sophos</li><li>SonicWall</li><li>WatchGuard</li><li>Jira Service Management</li><li>PRTG</li><li>KnowBe4</li></ul></div>
+    <div class="mq-track rev"><ul class="mq-row"><li>Google Workspace</li><li>PowerShell</li><li>Active Directory</li><li>Entra ID</li><li>Webroot</li><li>Snipe-IT</li><li>ITIL</li><li>ISO 27001</li><li>Windows Server</li><li>IPsec VPN</li><li>Spanning Backup</li></ul><ul class="mq-row" aria-hidden="true"><li>Google Workspace</li><li>PowerShell</li><li>Active Directory</li><li>Entra ID</li><li>Webroot</li><li>Snipe-IT</li><li>ITIL</li><li>ISO 27001</li><li>Windows Server</li><li>IPsec VPN</li><li>Spanning Backup</li></ul></div>
   </section>
 
   <!-- IN SHORT -->
@@ -1011,6 +1149,40 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
     </div>
   </section>
 
+
+  <!-- OPS CONSOLE -->
+  <section class="s wrap" id="console">
+    <div class="head"><span class="mono">Ops console</span><h2>My operations, at a <em>glance.</em></h2><p>The numbers I&#x2019;m measured on in my current role, laid out the way I&#x2019;d see them on a monitoring screen.</p></div>
+    <div class="cpanel rv">
+      <div class="cp-bar"><span class="cp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono">ops-console &#xb7; pro-vigil &#xb7; global-it</span><span class="mono cp-ok"><i></i>All systems normal</span></div>
+      <div class="cp-grid">
+        <div class="cp-tile cp-g"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-t" cx="60" cy="60" r="50"/><circle class="g-v" cx="60" cy="60" r="50" data-v="95"/></svg><div class="g-n"><b>95%+</b></div><p><b>Patch compliance</b><span>95%+ across 1,000+ endpoints</span></p></div>
+        <div class="cp-tile cp-g"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-t" cx="60" cy="60" r="50"/><circle class="g-v" cx="60" cy="60" r="50" data-v="100"/></svg><div class="g-n"><b>100%</b></div><p><b>MFA coverage</b><span>Okta SSO + MFA, 800+ users</span></p></div>
+        <div class="cp-tile cp-g"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-t" cx="60" cy="60" r="50"/><circle class="g-v" cx="60" cy="60" r="50" data-v="100"/></svg><div class="g-n"><b>100%</b></div><p><b>Endpoint visibility</b><span>CrowdStrike Falcon, every branch</span></p></div>
+        <div class="cp-tile cp-scope">
+          <p class="mono">Scope</p>
+          <dl><div><dt>Users</dt><dd>800+</dd></div><div><dt>Endpoints</dt><dd>1,000+</dd></div><div><dt>Applications</dt><dd>50+</dd></div><div><dt>Sites</dt><dd>4</dd></div><div><dt>Team</dt><dd>10</dd></div><div><dt>SaaS platforms</dt><dd>6</dd></div></dl>
+        </div>
+        <div class="cp-tile cp-wide">
+          <p class="mono">Tickets resolved a month, within SLA</p>
+          <div class="hb"><span>Dynata &#xb7; 2021&#x2013;23</span><div><i data-w="54"></i></div><b>~130</b></div>
+          <div class="hb now"><span>Pro-Vigil &#xb7; now</span><div><i data-w="100"></i></div><b>240</b></div>
+          <p class="cp-foot mono">10,000+ tickets handled in Jira Service Management</p>
+        </div>
+        <div class="cp-tile cp-wide cp-log">
+          <p class="mono">Health checks</p>
+          <ul>
+            <li><i></i><span>Firewalls &#xb7; Sophos, SonicWall, WatchGuard &#xb7; 4 sites</span><b>OK</b></li>
+            <li><i></i><span>Site-to-site IPsec VPN &#xb7; US &#x2194; India</span><b>UP</b></li>
+            <li><i></i><span>DR plan &#xb7; restore tested quarterly</span><b>OK</b></li>
+            <li><i></i><span>PRTG &#xb7; 50+ sensors and alerts added</span><b>OK</b></li>
+            <li><i></i><span>Audits &#xb7; 4 SOC and ISO 27001</span><b>READY</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SECURITY OPERATIONS -->
   <section class="s wrap" id="security">
     <div class="head"><span class="mono">Security operations</span><h2>Watch, respond, find the cause, and teach <em>people.</em></h2><p>Security isn&#x2019;t only tools. It&#x2019;s monitoring that catches threats early, investigations that find the real cause, and employees who can spot an attack before they click.</p></div>
@@ -1090,6 +1262,14 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
         </div>
       </details>
       <details class="case rv">
+        <summary><span class="mono">Monitoring</span><span class="ct"><h3>PRTG monitoring &amp; PowerShell automation</h3></span><span class="m"><div><b>50+</b><span>New sensors</span></div><div><b>REST</b><span>API integrations</span></div></span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="case-body">
+          <div><p class="mono">The challenge</p><p>Infrastructure problems were found too late, and too much routine endpoint and SaaS administration was still done by hand.</p></div>
+          <div><p class="mono">What I did</p><ul><li>Added 50+ PRTG sensors and alerts across sites and core services.</li><li>Wrote PowerShell scripts deployed through NinjaOne to configure, maintain and fix endpoints.</li><li>Built REST API integrations between Google Workspace and other tools.</li><li>Wrote the SOPs the L1/L2 team uses.</li></ul></div>
+          <div><p class="mono">The result</p><p>Faster detection of and response to infrastructure incidents, and less manual work for the team.</p></div>
+        </div>
+      </details>
+      <details class="case rv">
         <summary><span class="mono">ITSM</span><span class="ct"><h3>Service management &amp; change control</h3></span><span class="m"><div><b>10K+</b><span>Tickets handled</span></div><div><b>240</b><span>Tickets a month</span></div></span><span class="pm" aria-hidden="true"></span></summary>
         <div class="case-body">
           <div><p class="mono">The challenge</p><p>The IT function needed structure: clear approvals for changes and honest reporting against SLAs.</p></div>
@@ -1110,7 +1290,7 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
 
   <!-- SKILL RACK -->
   <section class="s wrap" id="skills">
-    <div class="head"><span class="mono">Skills</span><h2>49 tools, <em>racked</em> and running.</h2><p>Six groups in one server rack. Select any tool to see where I use it. <b>Bold</b> tools are the ones I use every day.</p></div>
+    <div class="head"><span class="mono">Skills</span><h2>53 tools, <em>racked</em> and running.</h2><p>Six groups in one server rack. Select any tool to see where I use it. <b>Bold</b> tools are the ones I use every day.</p></div>
     <div class="rack-wrap rv">
       <div class="rack" id="rack" aria-label="Skills by group"></div>
       <div class="readout" aria-live="polite">
@@ -1157,7 +1337,12 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
 
   <!-- CERTS -->
   <section class="s wrap" id="certifications">
-    <div class="head"><span class="mono">Certifications</span><h2>Certified and always <em>learning.</em></h2></div>
+    <div class="head"><span class="mono">Education &amp; certifications</span><h2>Certified and always <em>learning.</em></h2></div>
+    <div class="edu rv">
+      <span class="edu-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+      <div><span class="mono">Education</span><h3>Bachelor of Computer Applications (BCA)</h3><p>Aditya Degree College, Andhra University, Visakhapatnam</p></div>
+      <div class="yr">2014&#x2013;2018<span>Graduated</span></div>
+    </div>
     <ul class="certs">
       <li class="rv"><strong>Azure Administrator Associate</strong><span class="mono">AZ-104</span></li>
       <li class="rv"><strong>Azure Fundamentals</strong><span class="mono">AZ-900</span></li>
@@ -1210,8 +1395,35 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
   <!-- CONTACT -->
   <section class="s wrap contact" id="contact">
     <div class="head"><span class="mono">Contact</span><h2>Let&#x2019;s keep your IT reliable and <em>secure.</em></h2><p>Open to full-time IT infrastructure, operations and security leadership roles, and to freelance projects.</p></div>
-    <ul class="roles" aria-label="Roles I&#x2019;m open to"><li>IT Operations Manager</li><li>IT Infrastructure Lead</li><li>Security Operations (SOC) Lead</li><li>IT Service Delivery Manager</li><li>Freelance backup, DR &amp; security</li></ul>
-    <div class="mcard" id="msform" hidden>
+    <ul class="roles" aria-label="Roles I&#x2019;m open to"><li>IT Operations Manager</li><li>IT Infrastructure Lead</li><li>Security Operations (SOC) Lead</li><li>IT Service Delivery Manager</li><li>IT Operations &amp; Tools Engineer</li><li>Freelance backup, DR &amp; security</li></ul>
+    <div class="ctabs" role="tablist" aria-label="How to message me">
+      <button type="button" role="tab" id="tabRb" aria-controls="rbuild" aria-selected="true">Recruiter quick message</button>
+      <button type="button" role="tab" id="tabForm" aria-controls="msform" aria-selected="false">Write your own message</button>
+    </div>
+    <div class="rb" id="rbuild" role="tabpanel" aria-labelledby="tabRb">
+      <div>
+        <p class="mono acc">[ RECRUITER / QUICK_MESSAGE ]</p>
+        <h3>Hiring? Your message, ready in 10 seconds.</h3>
+        <p class="rb-sub">Fill in three fields and the message writes itself. Send it by email or WhatsApp, or copy it.</p>
+        <div class="rb-f">
+          <label><span class="mf-l">Your name</span><input id="rbName" autocomplete="name" placeholder="e.g. Priya Sharma"></label>
+          <label><span class="mf-l">Company</span><input id="rbCo" autocomplete="organization" placeholder="e.g. Acme Corp"></label>
+          <label><span class="mf-l">Role</span><select id="rbRole">
+            <option>IT Operations Manager</option><option>IT Infrastructure Lead</option><option>Security Operations (SOC) Lead</option>
+            <option>IT Service Delivery Manager</option><option>IT Operations &amp; Tools Engineer</option><option value="freelance">A freelance project</option></select></label>
+        </div>
+      </div>
+      <div class="rb-out">
+        <span class="mf-l">Your message</span>
+        <p class="rb-msg" id="rbMsg" aria-live="polite"></p>
+        <div class="rb-act">
+          <a class="btn fill" id="rbMail" href="#">Open in email app</a>
+          <a class="btn" id="rbWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="btn" type="button" id="rbCopy">Copy message</button>
+        </div>
+      </div>
+    </div>
+    <div class="mcard" id="msform" role="tabpanel" aria-labelledby="tabForm" hidden>
       <div class="mcard-l">
         <p class="mono acc">[ NEW_MESSAGE / FORM ]</p>
         <h3>Send me a message</h3>
@@ -1532,7 +1744,7 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
   // loader: rolling odometer, tick ring, boot log, then "Enter with sound"
   const loader = $('#loader'), ldPrg = $('#ldPrg'), ldOrbit = $('#ldOrbit'), ldStage = $('#ldStage'), ldLog = $('#ldLog');
   const reveal = () => { document.body.classList.add('ready'); };
-  setTimeout(() => { if (document.getElementById('loader')) enter(false); }, 7000);
+  setTimeout(() => { if (document.getElementById('loader')) enter(false); }, 4200);
   const C = 2 * Math.PI * 84;
   // ticks
   const ticksG = $('#ticks'), TICKS = 60;
@@ -1574,9 +1786,9 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
     let shown = 0, goal = 72, done = false, last = -1; const ldT0 = performance.now();
     const finish = () => goal = 100;
     if (document.readyState === 'complete') finish(); else addEventListener('load', finish);
-    setTimeout(finish, 3200);
+    setTimeout(finish, 1600);
     (function ld(t) {
-      const cap = Math.min(goal, (performance.now() - ldT0) / 2800 * 100);   // at least ~2.8 s so the count is enjoyable
+      const cap = Math.min(goal, (performance.now() - ldT0) / 1300 * 100);   // quick: about 1.3 s
       shown += Math.max(.35, (cap - shown) * .06); if (shown > cap) shown = cap;
       const v = Math.floor(shown);
       if (v !== last) {
@@ -1597,7 +1809,7 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
         canAutoplay().then(ok => {
           if (ok) { setTimeout(() => enter(true), 500); return; }          // browser allows sound: voice starts as the page opens
           loader.classList.add('ld-ask');                                      // otherwise invite one click, which unlocks sound
-          setTimeout(() => enter(false), 4500);
+          setTimeout(() => enter(false), 2600);
         });
         return;
       }
@@ -1699,7 +1911,7 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
   heads.forEach((h, k) => {
     const lab = h.querySelector(':scope > .mono'); if (!lab) return;
     const raw = lab.textContent.trim(), code = String(k + 1).padStart(3, '0');
-    const GH = {short:'PROFILE', belief:'BELIEF', help:'HIRE', about:'ABOUT', security:'SECURITY', work:'CASES', skills:'STACK', experience:'CAREER', certifications:'CERTIFIED', freelance:'FREELANCE', contact:'CONTACT'};
+    const GH = {console:'CONSOLE', short:'PROFILE', belief:'BELIEF', help:'HIRE', about:'ABOUT', security:'SECURITY', work:'CASES', skills:'STACK', experience:'CAREER', certifications:'CERTIFIED', freelance:'FREELANCE', contact:'CONTACT'};
     const sid = (h.closest('section') || {}).id;
     h.dataset.ghost = GH[sid] || raw.split(/[\s&]+/)[0].toUpperCase();
     lab.textContent = `[ ${raw.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '')} / ${code} ]`;
@@ -1725,6 +1937,36 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
     }
     toast.textContent = 'Copied: ' + email; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2200);
   });
+  // shared copy helper
+  async function copyText(text, label) {
+    try { await navigator.clipboard.writeText(text); } catch (e) {
+      const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove();
+    }
+    toast.textContent = label || ('Copied: ' + text); toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2200);
+  }
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation(); copyText(b.dataset.copy);
+    b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1400);
+  }));
+
+  /* ---------- Recruiter message builder ---------- */
+  const rbName = $('#rbName'), rbCo = $('#rbCo'), rbRole = $('#rbRole'), rbMsg = $('#rbMsg');
+  function rbText() {
+    const n = rbName.value.trim(), c = rbCo.value.trim(), r = rbRole.value;
+    const who = n ? `I’m ${n}${c ? ' from ' + c : ''}` : (c ? `I’m reaching out from ${c}` : 'I came across your portfolio');
+    if (r === 'freelance') return `Hi Dinesh,\n\n${who}. We’d like your help with a freelance IT project (backup and recovery, DR planning, security or similar).\n\nAre you free for a short call this week to discuss scope and timeline?\n\n${n ? 'Thanks,\n' + n : 'Thanks!'}`;
+    return `Hi Dinesh,\n\n${who}. We’re hiring for ${/^[AEIOU]/.test(r) ? 'an' : 'a'} ${r} role, and your experience running IT operations and security for 800+ users across the US and India looks like a strong fit.\n\nWould you be open to a short call to discuss the role?\n\n${n ? 'Thanks,\n' + n : 'Thanks!'}`;
+  }
+  function rbUpdate() {
+    const t = rbText(), r = rbRole.value, c = rbCo.value.trim();
+    rbMsg.textContent = t;
+    const subj = r === 'freelance' ? 'Freelance IT project' + (c ? ' – ' + c : '') : r + ' role' + (c ? ' at ' + c : '');
+    $('#rbMail').href = `mailto:dineshtankala85@outlook.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(t)}`;
+    $('#rbWa').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
+  }
+  [rbName, rbCo, rbRole].forEach(el => el.addEventListener('input', rbUpdate));
+  $('#rbCopy').addEventListener('click', () => copyText(rbText(), 'Message copied'));
+  rbUpdate();
 
 
   /* ---------- Visitor count + contact messages ----------
@@ -1797,8 +2039,17 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
      Sends each message to Dinesh's inbox (FormSubmit) and, if LOG_URL is set, also to his sheet. */
   const FORM_TO = 'dineshtankala85@outlook.com';   // FormSubmit sends one activation email the first time; click it once
   const qform = $('#qform'), qMsg = $('#qMsg');
-  $('#msform').hidden = false; $('#cform').hidden = true;
-  const focusForm = () => { document.getElementById('msform').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); setTimeout(() => qform.elements.name.focus({preventScroll:true}), reduce ? 0 : 500); };
+  $('#cform').hidden = true;
+  const tabRb = $('#tabRb'), tabForm = $('#tabForm');
+  function showTab(k) {
+    const rb = k === 'rb';
+    $('#rbuild').hidden = !rb; $('#msform').hidden = rb;
+    tabRb.setAttribute('aria-selected', rb); tabForm.setAttribute('aria-selected', !rb);
+  }
+  tabRb.addEventListener('click', () => showTab('rb')); tabForm.addEventListener('click', () => showTab('form'));
+  [tabRb, tabForm].forEach(t => t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const o = t === tabRb ? tabForm : tabRb; o.click(); o.focus(); } }));
+  window.__showTab = showTab; showTab('rb');
+  const focusForm = () => { showTab('form'); document.getElementById('msform').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); setTimeout(() => qform.elements.name.focus({preventScroll:true}), reduce ? 0 : 500); };
   $('#focusForm').addEventListener('click', focusForm);
   window.__openForm = focusForm;
   qform.addEventListener('input', e => { e.target.classList.remove('bad'); if (qMsg.classList.contains('err')) { qMsg.textContent = ''; qMsg.className = 'mf-msg'; } });
@@ -1857,6 +2108,36 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
     btn.disabled = false; btn.textContent = 'Send message';
   });
 
+
+  /* ---------- Upgrade: progress bar, rotating line, metric count-up, console ---------- */
+  const sprog = $('#sprog');
+  const sp = () => { const h = document.documentElement.scrollHeight - innerHeight; sprog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+  addEventListener('scroll', sp, {passive:true}); sp();
+  (() => {
+    const el = $('#rot'); if (!el) return;
+    const W = ['IT operations', 'security operations', 'identity & access', 'endpoint management', 'incident response', 'business continuity'];
+    if (reduce) return;
+    let wi = 0, ci = W[0].length, del = true;
+    (function t() {
+      const w = W[wi];
+      if (del) { ci--; el.textContent = w.slice(0, ci); if (ci <= 0) { del = false; wi = (wi + 1) % W.length; } setTimeout(t, ci <= 0 ? 250 : 35); }
+      else { const n = W[wi]; ci++; el.textContent = n.slice(0, ci); if (ci >= n.length) { del = true; setTimeout(t, 1900); } else setTimeout(t, 60); }
+    })();
+  })();
+  const countUp = el => {
+    const end = +el.dataset.to; if (reduce) return;
+    const t0 = performance.now();
+    (function f(t) { const p = Math.min(1, (t - t0) / 1500); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(f); })(t0);
+  };
+  const mio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; mio.unobserve(e.target); e.target.querySelectorAll('.n').forEach(countUp); }), {threshold:.4});
+  document.querySelectorAll('.metrics').forEach(m => mio.observe(m));
+  const gio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; gio.unobserve(e.target);
+    e.target.querySelectorAll('.g-v').forEach(c => c.style.strokeDashoffset = 314.16 * (1 - (+c.dataset.v) / 100));
+    e.target.querySelectorAll('.hb i').forEach(i => i.style.width = i.dataset.w + '%');
+  }), {threshold:.25});
+  document.querySelectorAll('.cpanel').forEach(c => gio.observe(c));
+
   /* ---------- Flip card ---------- */
   const card = $('#card');
   const flip = () => { const f = card.classList.toggle('flipped'); card.setAttribute('aria-pressed', f); $('#flipHint span').textContent = f ? 'Click to flip back' : 'Click the card to flip it'; };
@@ -1913,7 +2194,8 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
       ['Ip','IPsec VPN',1,'Site-to-site tunnels linking US and India locations.'],['Na','NAT'],['Dz','DMZ'],['Vl','VLAN',1,'Segmentation across 4 sites.'],['Dh','DNS / DHCP',0,'Core network services across sites.'],['Rk','Ruckus'],['Px','Proxmox',1,'Runs Proxmox virtualization.']]},
     {id:'cld', name:'Cloud & systems', desc:'Cloud, SaaS and server administration.', els:[
       ['Az','Azure',1,'Certified Azure Administrator (AZ-104).'],['Ms','Microsoft 365',1,'User lifecycle and security policy on a hybrid identity model, 99.9% uptime.'],['Gw','Google Workspace',1,'One of 6 SaaS platforms I administer.'],
-      ['Rc','RingCentral',0,'RingCentral Certified Professional (2024).'],['Zm','Zoom'],['Kb','KnowBe4',1,'Phishing simulations and security awareness training for employees.'],['Ws','Windows Server',1,'L2/L3 escalations at Dynata; MTA certified.'],['Lx','Linux'],['Ps','PowerShell',1,'Scripts routine admin tasks.']]},
+      ['Rc','RingCentral',0,'RingCentral Certified Professional (2024).'],['Zm','Zoom'],['Kb','KnowBe4',1,'Phishing simulations and security awareness training for employees.'],['Ws','Windows Server',1,'L2/L3 escalations at Dynata; MTA certified.'],['Lx','Linux'],['Ps','PowerShell',1,'Custom scripts deployed through NinjaOne to configure, maintain and fix endpoints.'],
+      ['Ei','Entra ID',1,'Hybrid identity for Microsoft 365.'],['Ex','Exchange Online',1,'Mail administration in Microsoft 365.'],['Ap','REST APIs',0,'Integrations between Google Workspace and other tools to automate routine admin.']]},
     {id:'itsm', name:'ITSM & operations', desc:'Structured service delivery against SLAs.', els:[
       ['Js','Jira Service Management',1,'Workflows, queues and SLA policies across 50+ applications; 240 tickets a month.'],['Il','ITIL',1,'ITIL-based service delivery.'],['Cb','CAB',1,'CAB review for every production change.'],
       ['Ra','RCA',1,'Root-cause analysis after outages and cyber incidents.'],['Si','Snipe-IT',1,'Asset and license management.'],['Pr','PRTG',1,'Added 50+ sensors and alerts for faster incident response.'],['Wk','Wrike'],['Tv','TeamViewer']]},
@@ -1924,7 +2206,7 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
       ['Ok','Okta',1,'SSO and MFA for 800+ users: 100% MFA coverage, 60% fewer access tickets.'],['Ad','Active Directory',1,'Hybrid identity and access administration.'],['So','SSO',1,'Okta single sign-on across enterprise apps.'],
       ['Mf','MFA',1,'Enforced organization-wide.'],['Jm','JML automation',1,'Onboards 30\u201350 new hires a month automatically.'],['Rb','RBAC / ACL',1,'Rolled out with zero operational disruption.']]},
     {id:'ep', name:'Security operations', desc:'Endpoint protection, SOC monitoring, incident response and training.', els:[
-      ['Cf','CrowdStrike Falcon',1,'100% endpoint visibility across remote branches.'],['Wr','Webroot',1,'Protection across 1,000+ endpoints.'],['Nj','NinjaOne RMM',1,'Automated patching, 95%+ compliance on 1,000+ endpoints.'],
+      ['Cf','CrowdStrike Falcon',1,'100% endpoint visibility across remote branches.'],['Wr','Webroot',1,'Protection across 1,000+ endpoints.'],['Nj','NinjaOne RMM',1,'Automated patching, 95%+ compliance on 1,000+ endpoints.'],['Nm','NinjaOne MDM',1,'Mobile device enrollment and policy enforcement.'],
       ['Fd','Full-disk encryption'],['Sm','SOC monitoring',1,'Alert monitoring and triage across EDR, firewalls and PRTG.'],['Ir','Incident response',1,'Contain, investigate, recover and prevent repeat cyber incidents.'],['Ph','Phishing simulation',1,'Simulated campaigns that train employees to spot real attacks.'],['Dk','SPF / DKIM / DMARC',0,'Email domain protection.']]}
   ];
   const rack = $('#rack'), roCmd = $('#roCmd'), roOut = $('#roOut');
@@ -1964,7 +2246,7 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
 
   /* ---------- Help assistant (answers only from this portfolio) ---------- */
   const chat = $('#chat'), askBtn = $('#askBtn'), msgs = $('#msgs'), quick = $('#quick'), input = $('#chatInput');
-  const go = id => { openChat(false); document.getElementById(id).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+  const go = id => { openChat(false); if (id === 'rbuild' && window.__showTab) window.__showTab('rb'); document.getElementById(id).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
   const KB = [
     {k:['visitor','visits','how many people','traffic','views'], q:'Visitors',
      a:'This portfolio counts visits anonymously, with no cookies or personal data. The live total is shown in the profile strip at the top and in the footer.'},
@@ -1985,23 +2267,27 @@ button.mf-send:disabled{opacity:.6;cursor:wait}
     {k:['achieve','result','impact','win','proud','highlight','accomplish'], q:'Key achievements',
      a:'Highlights:<ul><li>Restored service in 3 minutes during a firewall outage</li><li>Cut security incidents by 30% with 95%+ patch compliance</li><li>100% endpoint visibility with CrowdStrike Falcon</li><li>RBAC and ACL controls with zero downtime</li><li>Okta SSO and MFA, onboarding 30\u201350 hires a month automatically</li></ul>', acts:[['See achievements','achievements']]},
     {k:['skill','tool','stack','tech','know','expert','good at','firewall','network','sophos','crowdstrike','azure','jira'], q:'Skills',
-     a:'49 tools in six groups, including SOC monitoring, incident response and phishing simulation: network and firewalls (Sophos, SonicWall, WatchGuard, IPsec VPN), endpoint security (CrowdStrike Falcon, NinjaOne, Webroot), identity (Okta, Active Directory, SSO, MFA), ITSM (Jira Service Management, ITIL, CAB, PRTG), cloud (Azure, Microsoft 365, Google Workspace) and continuity (DR, ISO 27001, SOC audits).', acts:[['See my stack','skills']]},
+     a:'53 tools in six groups, including SOC monitoring, incident response and phishing simulation: network and firewalls (Sophos, SonicWall, WatchGuard, IPsec VPN), endpoint security (CrowdStrike Falcon, NinjaOne, Webroot), identity (Okta, Active Directory, SSO, MFA), ITSM (Jira Service Management, ITIL, CAB, PRTG), cloud (Azure, Microsoft 365, Google Workspace) and continuity (DR, ISO 27001, SOC audits).', acts:[['See my stack','skills']]},
     {k:['okta','identity','sso','mfa','iam','access'], q:'Okta project',
      a:'He rolled out Okta SSO across every enterprise application with organization-wide MFA, closing a long-standing audit gap: 100% MFA coverage, 60% fewer access tickets, and automated Joiner-Mover-Leaver workflows.', acts:[['Selected work','work']]},
     {k:['project','work','initiative','portfolio','case'], q:'Projects',
-     a:'Four selected initiatives: Okta IAM & SSO rollout, NinjaOne endpoint automation (1,000+ endpoints, 95%+ patch compliance), ITSM & change management in Jira (10K+ tickets), and Microsoft 365 & Azure administration (99.9% uptime).', acts:[['See work','work']]},
+     a:'Seven case studies: Okta IAM & SSO rollout, CrowdStrike Falcon at remote branches, firewall outage recovery, NinjaOne endpoint automation, PRTG monitoring & PowerShell automation, service management in Jira, and zero-downtime access control.', acts:[['See work','work']]},
+    {k:['prtg','monitoring','sensor','powershell','script','automat','api','rest'], q:'Monitoring & automation',
+     a:'He added 50+ PRTG sensors and alerts, writes PowerShell scripts deployed through NinjaOne, and builds REST API integrations between Google Workspace and other tools.', acts:[['See work','work']]},
+    {k:['recruit','message','template','write to him','outreach'], q:'Message builder',
+     a:'There’s a quick message builder in the Contact section: add your name, company and role, and send the message by email or WhatsApp.', acts:[['Open builder','rbuild']]},
     {k:['cert','azure','az-104','az104','microsoft','qualif','certified'], q:'Certifications',
      a:'Azure Administrator Associate (AZ-104), Azure Fundamentals (AZ-900), Microsoft 365 Administration, Microsoft Certified Professional, MTA: Windows Server Administration, and RingCentral Certified Professional (2024).', acts:[['Certifications','certifications']]},
     {k:['experience','year','history','career','background','dynata','hbl','previous','past'], q:'Experience',
      a:'9 years: Network Engineer (NOC) at Pioneer Elba\u2019s, IT support at Progressive Infovision and Piramal Swasthya, Technical Engineer at HBL Power Systems, System Support Specialist at Dynata, and Team Lead at Pro-Vigil since 2023.', acts:[['See experience','experience']]},
-    {k:['educat','degree','study','college','universit','bca','qualification'], q:'Education', a:'BCA from Andhra University (2014\u20132018).'},
+    {k:['educat','degree','study','college','universit','bca','qualification'], q:'Education', a:'Bachelor of Computer Applications (BCA), Aditya Degree College, Andhra University, Visakhapatnam (2014\u20132018).', acts:[['Education','certifications']]},
     {k:['resume','resume','cv','pdf'], q:'Download resume', a:'Here\u2019s his resume.', acts:[['Open resume (PDF)','#cv']]},
     {k:['contact','email','mail','phone','call','hire','reach','linkedin','available','opportunit','interview','number','whatsapp'], q:'Contact',
      a:'Dinesh is open to IT infrastructure, operations and security leadership roles.<ul><li><a href="mailto:dineshtankala85@outlook.com">dineshtankala85@outlook.com</a></li><li><a href="tel:+918331956172">+91 83319 56172</a></li><li><a href="https://www.linkedin.com/in/dinesh-tankala" target="_blank" rel="noopener">LinkedIn</a></li></ul>', acts:[['Chat on WhatsApp','#wa'],['All contact options','#sheet']]},
     {k:['where','location','based','city','live','vizag','visakhapatnam','relocat','time zone','timezone'], q:'Location', a:'He\u2019s based in Visakhapatnam, India (IST), and works with teams across the US and India.'},
     {k:['language','speak','hindi','telugu','odia'], q:'Languages', a:'English, Hindi, Telugu and Odia.'},
     {k:['team','lead','manage','mentor','people','leadership'], q:'Leadership', a:'He leads and mentors a 10-member L1/L2 team on troubleshooting, incident handling and SOPs, resolves 240 tickets a month against SLA, and reports KPIs to senior management.'},
-    {k:['video','intro','play','sound','watch','voice','audio'], q:'How do I watch the intro?', a:'Scroll to the top and press <b>Play with sound</b>, or click the film to watch it full screen. Press Esc to close.', acts:[['Go to intro','top']]},
+    {k:['video','intro','play','sound','watch','voice','audio'], q:'How do I watch the intro?', a:'Scroll to the top and press <b>Hear my intro</b>, or use the Sound button in the header. It’s about a minute, in his own voice.', acts:[['Go to intro','top']]},
     {k:['help','how','use','navigate','site','page','what can you'], q:'What can you help with?', a:'I can answer questions about Dinesh\u2019s role, achievements, skills, projects, certifications, experience and how to contact him, and take you to the right section.'}
   ];
   const QUICK = ['Who is Dinesh?','Security operations','Freelance work','Roles he\u2019s open to','Download resume','Contact'];
